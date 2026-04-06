@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi loka ❤️</title>
+    <style>
+        body { margin: 0; background: #fce4ec; font-family: 'Arial', sans-serif; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .stage { display: none; position: absolute; width: 100%; height: 100%; justify-content: center; align-items: center; text-align: center; background: #000; }
+        
+        #envelope { cursor: pointer; background: #fce4ec; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 100; }
+        .env-img { width: 250px; }
+
+        #introVideo { max-height: 100vh; max-width: 100%; }
+
+        #photo-stage { background: #fce4ec; }
+        .photo-frame { display: none; width: 100%; height: 100%; justify-content: center; align-items: center; }
+        .photo-frame img { max-height: 80vh; animation: zoom 1.1s linear forwards; }
+        @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.15); } }
+
+        #text-stage { background: white; padding: 20px; flex-direction: column; }
+        .mensaje { font-size: 1.3rem; color: #d81b60; z-index: 10; max-width: 80%; line-height: 1.5; font-weight: bold; }
+        .heart { position: absolute; color: red; animation: fall linear forwards; z-index: 5; }
+        @keyframes fall { to { transform: translateY(110vh); } }
+    </style>
+</head>
+<body>
+
+    <div id="envelope" onclick="iniciar()">
+        <img src="https://cdn.shopify.com/s/files/1/0989/1964/5501/files/7555-removebg-preview.png?v=1775502718" class="env-img">
+        <p style="color: #d81b60; font-weight: bold;">Toca para abrir, mi loka...</p>
+    </div>
+
+    <div id="video-stage" class="stage">
+        <video id="introVideo" src="intro.mp4" playsinline preload="auto"></video>
+    </div>
+
+    <audio id="audio2" src="cancion.mp3"></audio>
+
+    <div id="photo-stage" class="stage">
+        <div class="photo-frame"><img src="https://cdn.shopify.com/s/files/1/0989/1964/5501/files/3-removebg-preview.png?v=1775502719"></div>
+        <div class="photo-frame"><img src="https://cdn.shopify.com/s/files/1/0989/1964/5501/files/4-removebg-preview.png?v=1775502719"></div>
+        <div class="photo-frame"><img src="https://cdn.shopify.com/s/files/1/0989/1964/5501/files/5-removebg-preview.png?v=1775502719"></div>
+        <div class="photo-frame"><img src="https://cdn.shopify.com/s/files/1/0989/1964/5501/files/7-removebg-preview.png?v=1775502719"></div>
+        <div class="photo-frame"><img src="https://cdn.shopify.com/s/files/1/0989/1964/5501/files/1-removebg-preview.png?v=1775502719"></div>
+        <div class="photo-frame"><img src="https://cdn.shopify.com/s/files/1/0989/1964/5501/files/2-removebg-preview_1.png?v=1775502719"></div>
+        <div class="photo-frame"><img src="https://cdn.shopify.com/s/files/1/0989/1964/5501/files/6-removebg-preview.png?v=1775502719"></div>
+    </div>
+
+    <div id="text-stage" class="stage">
+        <div class="mensaje">
+            olaaa ermosa, quiero que sepas que tuu eres muy especial en mi vida, nadie te puede quitar ese puesto y siempre vas a ser mi loka y yo tu lokotrón, la vida nos unio por una razón. Tener 6 o 7 hijos y poderlos hacer muy felices, estoy muy agradecido de todo lo que me has dado y por lo que vendrá, eres mi crepusculona y yo tu crepusculero, T amooooo mi love
+        </div>
+    </div>
+
+    <script>
+        const v1 = document.getElementById('introVideo');
+        const a2 = document.getElementById('audio2');
+        const fotos = document.querySelectorAll('.photo-frame');
+
+        function iniciar() {
+            // Ocultamos la carta
+            document.getElementById('envelope').style.display = 'none';
+            document.getElementById('video-stage').style.display = 'flex';
+            
+            // Forzamos la reproducción del video
+            v1.load(); // Recarga para asegurar
+            v1.play().catch(error => {
+                console.log("Error al reproducir: ", error);
+            });
+            
+            v1.onended = () => {
+                document.getElementById('video-stage').style.display = 'none';
+                document.getElementById('photo-stage').style.display = 'flex';
+                a2.currentTime = 38; 
+                a2.play();
+                mostrarFotos(0);
+            };
+        }
+
+        function mostrarFotos(index) {
+            if (index < fotos.length) {
+                fotos.forEach(f => f.style.display = 'none');
+                fotos[index].style.display = 'flex';
+                setTimeout(() => mostrarFotos(index + 1), 1000); 
+            } else {
+                finalizar();
+            }
+        }
+
+        function finalizar() {
+            a2.pause();
+            document.getElementById('photo-stage').style.display = 'none';
+            document.getElementById('text-stage').style.display = 'flex';
+            setInterval(crearCorazon, 300);
+        }
+
+        function crearCorazon() {
+            const h = document.createElement('div');
+            h.classList.add('heart');
+            h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.getElementById('text-stage').appendChild(h);
+            setTimeout(() => h.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
